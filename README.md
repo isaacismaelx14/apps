@@ -15,3 +15,7 @@ bun install
 bun run dev      # http://localhost:4321
 bun run build    # static output in dist/
 ```
+
+## Share images
+
+`public/og/` holds the 1200x675 share images, rendered from the covers by `scripts/render-og.sh`. Re-run it after changing a cover, name or tagline.

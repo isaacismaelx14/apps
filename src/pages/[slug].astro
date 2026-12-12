@@ -6,6 +6,7 @@ import OpenSourceBadge from '../components/OpenSourceBadge.astro';
 import StatusBadge from '../components/StatusBadge.astro';
 import { apps, type AppEntry } from '../data/apps';
 import Base from '../layouts/Base.astro';
+import { breadcrumbLd, ogImageUrl, softwareApplicationLd, requireSite } from '../lib/seo';
 
 export const getStaticPaths = (() =>
   apps.map((app, i) => ({
@@ -26,9 +27,17 @@ const facts = [
   { label: 'Started', value: app.started },
   { label: 'License', value: app.openSource?.license ?? app.sourceAvailable?.license ?? 'Closed source' },
 ].filter((fact): fact is { label: string; value: string } => Boolean(fact.value));
+const site = requireSite(Astro.site);
 ---
 
-<Base title={`${app.name} | Apps by Isaac Martinez`} description={app.summary}>
+<Base
+  title={`: `}
+  description={`${app.tagline} ${app.summary}`}
+  image={ogImageUrl(app.slug, site)}
+  imageAlt={`${app.name} cover: ${app.tagline}`}
+  type="article"
+  jsonLd={[softwareApplicationLd(app, site), breadcrumbLd(app, site)]}
+>
   <header class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-8">
     <a href="/#apps" class="inline-flex items-center gap-2 text-sm font-medium hover:text-accent">
       <Icon name="arrow-left" class="size-4" />
@@ -152,7 +161,7 @@ const facts = [
     }
 
     <a
-      href={`/${next.slug}`}
+      href={`/${next.slug}/`}
       class="group block border-t border-line transition-colors hover:bg-surface"
     >
       <div class="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-14 md:px-8">

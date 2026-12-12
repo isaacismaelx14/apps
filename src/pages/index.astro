@@ -5,6 +5,7 @@ import Cover from '../components/Cover.astro';
 import Icon from '../components/Icon.astro';
 import { apps } from '../data/apps';
 import Base from '../layouts/Base.astro';
+import { SITE_DESCRIPTION, SITE_NAME, homeLd, ogImageUrl, requireSite } from '../lib/seo';
 
 const featured = apps.filter((app) => app.featured);
 const rest = apps.filter((app) => !app.featured);
@@ -25,11 +26,15 @@ const featuredLayout = (i: number) => {
     ? { variant: 'poster' as const, class: 'md:col-span-2 lg:col-span-8' }
     : { variant: 'tall' as const, class: 'lg:col-span-4' };
 };
+const site = requireSite(Astro.site);
 ---
 
 <Base
-  title="Apps by Isaac Martinez"
-  description="Desktop apps, CLIs and web products designed and built by Isaac Martinez. Many of them open source."
+  title={`${SITE_NAME}: Mac apps, CLIs and web products`}
+  description={SITE_DESCRIPTION}
+  image={ogImageUrl('home', site)}
+  imageAlt="Covers of apps built by Isaac Martinez"
+  jsonLd={homeLd(apps, site)}
 >
   <header class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-8">
     <a href="/" class="font-semibold tracking-tight">Isaac Martinez <span class="text-muted">/ apps</span></a>

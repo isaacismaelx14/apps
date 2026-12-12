@@ -19,7 +19,7 @@ export const GET: APIRoute = ({ site, url }) => {
     apps: apps.map((app) => ({
       slug: app.slug,
       name: app.name,
-      url: absolute(`/${app.slug}`),
+      url: absolute(`/${app.slug}/`),
       tagline: app.tagline,
       summary: app.summary,
       es: app.es,

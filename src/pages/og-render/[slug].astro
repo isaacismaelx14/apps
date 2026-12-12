@@ -1,0 +1,64 @@
+---
+// Share-image templates (1200x675). Built only when OG_RENDER is set, by scripts/render-og.sh,
+// which screenshots each page into public/og/<slug>.png. Production builds skip them.
+import type { GetStaticPaths } from 'astro';
+import '../../styles/global.css';
+import Cover from '../../components/Cover.astro';
+import { apps, type AppEntry } from '../../data/apps';
+
+export const getStaticPaths = (() =>
+  import.meta.env.OG_RENDER
+    ? [
+        { params: { slug: 'home' }, props: { app: undefined } },
+        ...apps.map((app) => ({ params: { slug: app.slug }, props: { app } })),
+      ]
+    : []) satisfies GetStaticPaths;
+
+interface Props {
+  app: AppEntry | undefined;
+}
+
+const { app } = Astro.props;
+const featured = apps.filter((entry) => entry.featured).slice(0, 4);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <style>
+      html, body { margin: 0; width: 1200px; height: 675px; overflow: hidden; }
+    </style>
+  </head>
+  <body class="font-sans">
+    {
+      app ? (
+        <div style="width: 1200px;">
+          <Cover app={app} />
+        </div>
+      ) : (
+        <div class="grid h-[675px] grid-cols-[1fr_1.15fr] items-center gap-12 bg-[#16181b] px-16 text-[#f4f4f5]">
+          <div>
+            <p class="text-2xl font-medium text-[#a1a1aa]">apps.isaacmartinez.dev</p>
+            <p class="mt-5 text-[64px] leading-[1.02] font-semibold tracking-tighter">
+              Apps by
+              <br />
+              Isaac Martinez
+            </p>
+            <p class="mt-6 max-w-md text-2xl leading-snug text-[#a1a1aa]">
+              Mac apps, CLIs and web products, many of them open source.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-4">
+            {featured.map((entry) => (
+              <div class="overflow-hidden rounded-xl ring-1 ring-white/10">
+                <Cover app={entry} />
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
+  </body>
+</html>

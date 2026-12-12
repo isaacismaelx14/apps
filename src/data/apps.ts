@@ -7,6 +7,14 @@ interface Image {
   height: number;
 }
 
+export type SchemaCategory =
+  | 'BusinessApplication'
+  | 'MultimediaApplication'
+  | 'DeveloperApplication'
+  | 'EducationalApplication'
+  | 'FinanceApplication'
+  | 'GameApplication';
+
 export type CoverGlyph = 'kreds' | 'savenly' | 'relay' | 'ticket' | 'branch' | 'sweep';
 
 /** One capability on the detail page. icon is a Phosphor icon name. */
@@ -24,6 +32,8 @@ export interface AppEntry {
   summary: string;
   /** Spanish copy for consumers that render in Spanish (the portfolio). */
   es: { tagline: string; summary: string };
+  /** Search copy: a plain-words headline for titles, and the schema.org applicationCategory. */
+  seo: { headline: string; category: SchemaCategory };
   kind: 'Mac app' | 'Desktop app' | 'Web app' | 'CLI' | 'Web + mobile';
   platforms: string[];
   status: AppStatus;
@@ -51,6 +61,7 @@ export const apps: AppEntry[] = [
     summary:
       'Records your calls and transcribes them on-device. No cloud, no account, just plain files on your Mac.',
     es: { tagline: 'Escúchalo. Léelo. Guárdalo en tu Mac.', summary: 'Graba tus llamadas y las transcribe en el propio equipo. Sin nube ni cuenta, solo archivos normales en tu Mac.' },
+    seo: { headline: 'Private, on-device meeting transcription for Mac', category: 'BusinessApplication' },
     kind: 'Mac app',
     platforms: ['macOS 14.2+', 'Apple silicon'],
     status: 'Available',
@@ -90,6 +101,7 @@ export const apps: AppEntry[] = [
     summary:
       'Downloads, converts, compresses and organizes media from links, magnets and torrents. Nothing gets uploaded.',
     es: { tagline: 'Pega un link. Quédate con el archivo.', summary: 'Descarga, convierte, comprime y organiza contenido desde links, magnets y torrents. No se sube nada.' },
+    seo: { headline: 'Desktop media downloader for links, magnets and torrents', category: 'MultimediaApplication' },
     kind: 'Desktop app',
     platforms: ['macOS', 'Windows', 'Linux'],
     status: 'Available',
@@ -129,6 +141,7 @@ export const apps: AppEntry[] = [
     summary:
       'Turns merged pull requests, reviews and closed issues into a live leaderboard that rewards helping others ship.',
     es: { tagline: 'El leaderboard de tu equipo de ingeniería.', summary: 'Convierte pull requests fusionados, revisiones e issues cerrados en un leaderboard en vivo que premia ayudar a otros a entregar.' },
+    seo: { headline: 'Open-source GitHub leaderboard for engineering teams', category: 'DeveloperApplication' },
     kind: 'Web app',
     platforms: ['Web', 'Self-hosted'],
     status: 'In development',
@@ -164,6 +177,7 @@ export const apps: AppEntry[] = [
     summary:
       'Piano lessons with a 3D keyboard and hands that show which finger plays each note. Plug in a MIDI keyboard and it checks what you play.',
     es: { tagline: 'Piano para todos.', summary: 'Clases de piano con un teclado 3D y manos que muestran qué dedo toca cada nota. Con un teclado MIDI conectado, revisa lo que tocas.' },
+    seo: { headline: 'Learn piano online with a 3D keyboard and MIDI feedback', category: 'EducationalApplication' },
     kind: 'Web app',
     platforms: ['Web', 'MIDI on Chrome and Edge'],
     status: 'Available',
@@ -196,6 +210,7 @@ export const apps: AppEntry[] = [
     tagline: 'Your money, with direction.',
     summary: 'Budgets, bills, debts and savings goals in one place, without linking a bank account.',
     es: { tagline: 'Tu dinero, con dirección.', summary: 'Presupuestos, facturas, deudas y metas de ahorro en un solo lugar, sin conectar una cuenta bancaria.' },
+    seo: { headline: 'Personal finance app for budgets, bills, debts and savings', category: 'FinanceApplication' },
     kind: 'Web app',
     platforms: ['Web', 'Mobile web'],
     status: 'In development',
@@ -226,6 +241,7 @@ export const apps: AppEntry[] = [
     summary:
       'Keeps every player on a server with the same Minecraft Java mods, shaders and configs, then opens their launcher.',
     es: { tagline: 'Sincroniza mods de Minecraft. Configúralo una vez.', summary: 'Mantiene a cada jugador de un servidor con los mismos mods, shaders y configuraciones de Minecraft Java, y luego abre su launcher.' },
+    seo: { headline: 'Minecraft mod sync for servers and players', category: 'GameApplication' },
     kind: 'Desktop app',
     platforms: ['macOS', 'Windows'],
     status: 'In development',
@@ -256,6 +272,7 @@ export const apps: AppEntry[] = [
     summary:
       'Tickets, door entry and verified age for venues and events, replacing WhatsApp, cash and memory.',
     es: { tagline: 'Infraestructura para la vida nocturna dominicana.', summary: 'Entradas, control de acceso y verificación de edad para locales y eventos, en lugar de WhatsApp, efectivo y memoria.' },
+    seo: { headline: 'Event ticketing and door entry for Dominican nightlife', category: 'BusinessApplication' },
     kind: 'Web + mobile',
     platforms: ['Web', 'iOS', 'Android'],
     status: 'In development',
@@ -284,6 +301,7 @@ export const apps: AppEntry[] = [
     tagline: 'Commits and pull requests on autopilot.',
     summary: 'Creates commits and pull requests that follow a structured Git branching workflow.',
     es: { tagline: 'Commits y pull requests en piloto automático.', summary: 'Crea commits y pull requests que siguen un flujo de ramas de Git estructurado.' },
+    seo: { headline: 'CLI for commits and pull requests with a Git branching workflow', category: 'DeveloperApplication' },
     kind: 'CLI',
     platforms: ['macOS', 'Windows', 'Linux'],
     status: 'In development',
@@ -312,6 +330,7 @@ export const apps: AppEntry[] = [
     summary:
       'Finds disk space dev work leaves behind, like stale worktrees, node_modules and tool caches. Dry-run by default.',
     es: { tagline: 'Recupera espacio de desarrollo, con seguridad.', summary: 'Encuentra el espacio en disco que deja el desarrollo, como worktrees viejos, node_modules y cachés de herramientas. Simulación por defecto.' },
+    seo: { headline: 'CLI to safely clean developer disk space', category: 'DeveloperApplication' },
     kind: 'CLI',
     platforms: ['macOS'],
     status: 'In development',
