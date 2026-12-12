@@ -31,7 +31,7 @@ const site = requireSite(Astro.site);
 ---
 
 <Base
-  title={`: `}
+  title={`${app.name}: ${app.seo.headline}`}
   description={`${app.tagline} ${app.summary}`}
   image={ogImageUrl(app.slug, site)}
   imageAlt={`${app.name} cover: ${app.tagline}`}
