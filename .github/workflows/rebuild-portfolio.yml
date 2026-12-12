@@ -1,0 +1,21 @@
+name: Rebuild portfolio
+
+# The portfolio reads /api/apps.json at build time, so it needs a fresh build
+# whenever this site ships to production.
+on:
+  deployment_status:
+
+jobs:
+  trigger:
+    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call the portfolio deploy hook
+        env:
+          HOOK: ${{ secrets.PORTFOLIO_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "PORTFOLIO_DEPLOY_HOOK is not set; skipping."
+            exit 0
+          fi
+          curl --fail --silent --show-error -X POST "$HOOK"

@@ -1,0 +1,73 @@
+---
+import type { AppEntry } from '../data/apps';
+import Cover from './Cover.astro';
+import Icon from './Icon.astro';
+import OpenSourceBadge from './OpenSourceBadge.astro';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  app: AppEntry;
+  /**
+   * poster: the cover carries the card (it already shows name and tagline), with a slim footer.
+   * tall: cover on top, summary below.
+   */
+  variant: 'poster' | 'tall';
+  class?: string;
+}
+
+const { app, variant, class: className } = Astro.props;
+const isPoster = variant === 'poster';
+---
+
+<a
+  href={`/${app.slug}`}
+  class:list={[
+    'app-card reveal-on-scroll group grid grid-rows-[auto_1fr] overflow-hidden rounded-2xl border border-line bg-surface focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent',
+    className,
+  ]}
+>
+  <div class="app-card-cover overflow-hidden" style={`view-transition-name: cover-${app.slug};`}>
+    <Cover app={app} />
+  </div>
+
+  {
+    isPoster ? (
+      <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-4">
+        <div class="flex flex-wrap items-center gap-3">
+          <h3 class="text-lg font-semibold tracking-tight" style={`view-transition-name: title-${app.slug};`}>
+            {app.name}
+          </h3>
+          <StatusBadge status={app.status} />
+          {app.openSource && <OpenSourceBadge />}
+        </div>
+        <span class="inline-flex items-center gap-1 text-sm font-medium">
+          Read more
+          <Icon name="arrow-right" class="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+        </span>
+      </div>
+    ) : (
+      <div class="grid content-between gap-6 p-6">
+        <div class="grid gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            <StatusBadge status={app.status} />
+            {app.openSource && <OpenSourceBadge />}
+          </div>
+          <h3 class="text-2xl font-semibold tracking-tight" style={`view-transition-name: title-${app.slug};`}>
+            {app.name}
+          </h3>
+          <p class="leading-relaxed text-muted">{app.summary}</p>
+        </div>
+        <div class="flex items-center justify-between gap-4">
+          <p class="font-mono text-xs text-muted">
+            {app.kind} / {app.platforms[0]}
+            {app.platforms.length > 1 && ' +'}
+          </p>
+          <span class="inline-flex items-center gap-1 text-sm font-medium">
+            Read more
+            <Icon name="arrow-right" class="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </span>
+        </div>
+      </div>
+    )
+  }
+</a>

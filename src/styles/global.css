@@ -1,0 +1,161 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/geist-mono";
+
+@custom-variant dark (@media (prefers-color-scheme: dark));
+
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+
+  /* Pure monochrome + one saturated pop (emerald-ish green). */
+  --color-paper: oklch(0.985 0.002 250);
+  --color-ink: oklch(0.2 0.01 250);
+  --color-muted: oklch(0.48 0.01 250);
+  --color-line: oklch(0.9 0.004 250);
+  --color-surface: oklch(0.955 0.003 250);
+  --color-accent: oklch(0.62 0.17 150);
+  --color-accent-ink: oklch(0.98 0.02 150);
+}
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-paper: oklch(0.16 0.005 250);
+      --color-ink: oklch(0.95 0.003 250);
+      --color-muted: oklch(0.7 0.008 250);
+      --color-line: oklch(0.28 0.006 250);
+      --color-surface: oklch(0.2 0.006 250);
+      --color-accent: oklch(0.74 0.16 150);
+      --color-accent-ink: oklch(0.18 0.03 150);
+    }
+  }
+
+  html {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+}
+
+/* Cross-document view transitions: the cover morphs from list card to detail page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 0.45s;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.25s;
+  }
+}
+
+/* Hero: featured covers fanned like a hand of cards. Lands in sequence, spreads on hover. */
+.hero-card {
+  --x: calc(var(--i) * 7%);
+  --y: calc(var(--i) * 14%);
+  --r: calc(-6deg + var(--i) * 5deg);
+  left: var(--x);
+  top: var(--y);
+  z-index: calc(3 - var(--i));
+  transform: rotate(var(--r));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-card {
+    animation: deal 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(250ms + var(--i) * 120ms);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .hero-stack:hover .hero-card {
+    transform: translate(calc((var(--i) - 1) * 6%), calc((var(--i) - 1) * 4%)) rotate(calc(var(--r) * 1.6));
+  }
+}
+
+@keyframes deal {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotate(0deg) scale(0.96);
+  }
+}
+
+/* Card hover: lift + cover zoom, signals the whole card is clickable. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .app-card {
+    transition:
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.3s;
+  }
+
+  .app-card .app-card-cover .cover {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .app-card:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklch, var(--color-ink) 25%, var(--color-line));
+    box-shadow: 0 24px 48px -24px color-mix(in oklch, var(--color-ink) 30%, transparent);
+  }
+
+  .app-card:hover .app-card-cover .cover {
+    transform: scale(1.04);
+  }
+
+  .app-row .app-row-cover .cover {
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .app-row:hover .app-row-cover .cover {
+    transform: scale(1.06);
+  }
+}
+
+.app-card:active {
+  transform: scale(0.99);
+}
+
+/* Entry reveal: CSS-only, gated on reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    animation: reveal 0.7s cubic-bezier(0.16, 1, 0.3, 1) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+
+  .reveal-on-scroll {
+    animation: reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 40%;
+  }
+
+  /* Features in the same row arrive one after another, left to right. */
+  .feature.reveal-on-scroll {
+    animation-range: entry calc(var(--i, 0) * 10%) entry calc(40% + var(--i, 0) * 10%);
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,42 @@
+---
+import type { AppEntry } from '../data/apps';
+import Cover from './Cover.astro';
+import Icon from './Icon.astro';
+import OpenSourceBadge from './OpenSourceBadge.astro';
+import StatusBadge from './StatusBadge.astro';
+
+interface Props {
+  app: AppEntry;
+}
+
+const { app } = Astro.props;
+---
+
+<a
+  href={`/${app.slug}`}
+  class="app-row reveal-on-scroll group grid grid-cols-[7.5rem_1fr] items-center gap-4 border-t border-line py-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent sm:grid-cols-[12rem_1fr_auto] sm:gap-8"
+>
+  <div
+    class="app-row-cover overflow-hidden rounded-lg border border-line"
+    style={`view-transition-name: cover-${app.slug};`}
+  >
+    <Cover app={app} />
+  </div>
+
+  <div class="grid gap-1.5">
+    <h3 class="text-xl font-semibold tracking-tight" style={`view-transition-name: title-${app.slug};`}>
+      {app.name}
+    </h3>
+    <p class="line-clamp-2 max-w-[60ch] text-sm leading-relaxed text-muted">{app.summary}</p>
+  </div>
+
+  <div class="col-span-2 flex flex-wrap items-center gap-3 sm:col-span-1 sm:justify-end">
+    <StatusBadge status={app.status} />
+    {app.openSource && <OpenSourceBadge />}
+    <span class="font-mono text-xs text-muted">{app.kind}</span>
+    <Icon
+      name="arrow-right"
+      class="hidden size-5 transition-transform duration-300 group-hover:translate-x-1 sm:block"
+    />
+  </div>
+</a>
