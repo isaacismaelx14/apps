@@ -33,7 +33,9 @@ const serialize = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c'
     <link rel="author" href={AUTHOR.url} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
     <link rel="alternate" type="application/json" title={`${SITE_NAME} feed`} href="/api/apps.json" />
