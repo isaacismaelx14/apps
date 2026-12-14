@@ -6,7 +6,7 @@ Built with Astro and Tailwind CSS 4. App data lives in `src/data/apps.ts`; cover
 
 ## Feed
 
-`/api/apps.json` exposes the catalog (version 1) for other sites. The portfolio at isaacmartinez.dev reads it at build time. After each production deploy, a GitHub Action calls the portfolio's Vercel deploy hook (`PORTFOLIO_DEPLOY_HOOK` secret) so it rebuilds with the latest data.
+`/api/apps.json` exposes the catalog (version 1) for other sites. The portfolio at isaacmartinez.dev reads it at build time. After each production deploy (the "Vercel" commit status on main), a GitHub Action calls the portfolio's Vercel deploy hook (`PORTFOLIO_DEPLOY_HOOK` secret) so it rebuilds with the latest data.
 
 ## Commands
 

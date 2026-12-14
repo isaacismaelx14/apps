@@ -1,13 +1,17 @@
 name: Rebuild portfolio
 
 # The portfolio reads /api/apps.json at build time, so it needs a fresh build
-# whenever this site ships to production.
+# whenever this site ships to production. Vercel reports each deploy as a
+# commit status named "Vercel" (it creates no GitHub deployments here).
 on:
-  deployment_status:
+  status:
 
 jobs:
   trigger:
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    if: >-
+      github.event.context == 'Vercel' &&
+      github.event.state == 'success' &&
+      contains(github.event.branches.*.name, 'main')
     runs-on: ubuntu-latest
     steps:
       - name: Call the portfolio deploy hook
