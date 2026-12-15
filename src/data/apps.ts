@@ -333,16 +333,20 @@ export const apps: AppEntry[] = [
     seo: { headline: 'Mac menu bar app to safely clean developer disk space', category: 'DeveloperApplication' },
     kind: 'Mac app',
     platforms: ['macOS 26+', 'Apple silicon'],
-    status: 'In development',
+    status: 'Available',
     brand: { ground: '#0b0f24', ink: '#f2f4fb', accent: '#7d8cff', glyph: 'sweep' },
     icon: '/apps/devsweep/icon.png',
     openSource: { license: 'MIT' },
-    links: [{ label: 'Source', href: 'https://github.com/isaacismaelx14/devsweep' }],
+    links: [
+      { label: 'Download', href: 'https://github.com/isaacismaelx14/devsweep/releases/latest' },
+      { label: 'Source', href: 'https://github.com/isaacismaelx14/devsweep' },
+    ],
     started: 'December 2026',
     story: [
       'Worktrees, node_modules, caches and old toolchains pile up until the disk is full, and deleting them by hand is how you lose uncommitted work. devsweep is built around safety first.',
       'Scanning never changes anything. Cleaning runs a dry run first, re-checks every item right before acting, and uses each tool\u2019s own command, so git worktrees go through git and keep their branches.',
       'It started on December 12, 2026 as a Go CLI. Two days later it had a native menu bar app on top, talking to the CLI only through a documented JSON contract so other platforms can follow.',
+      'The first public release, 0.6, shipped that same night: signed builds, a Homebrew formula for the CLI and a cask for the app, and updates through Sparkle and devsweep update. It is at 0.6.1 today.',
     ],
     features: [
       { icon: 'broom', title: 'Finds the junk', body: 'Idle git worktrees, node_modules, tool caches, pnpm stores and unused nvm Node versions.' },
